@@ -22,14 +22,14 @@ global main
 main:
     mov rbp, rsp                    ; for SASM debugging
 
-    ;Task 1: register assignment
+    ;Task 1
     mov rax, [value_a]
     mov rbx, [value_b]
     mov rcx, [value_c]
     mov al, [byte_data]             ; replaces only the lowest byte of RAX
     mov dx, [word_data]             ; replaces only the lowest 2 bytes of RDX
 
-    ;Task 2: register relationships experiment
+    ;Task 2
     mov rax, 0x123456789ABCDEF0
     mov al, 0x55                    ; RAX = 0x123456789ABCDE55
     mov ax, 0x1122                  ; RAX = 0x123456789ABC1122
@@ -63,6 +63,18 @@ main:
     mov rcx, 2
     mov rax, [rbx + rcx*8 + 16]     ; numbers[4]
     mov [disp_result_4], rax
+    
+    ;ZF
+    mov rax, 25
+    sub rax, 25
+
+    ;CF and SF
+    mov ax, 3
+    sub ax, 5                       ; AX = 0xFFFE
+
+    ;OF
+    mov al, 127
+    add al, 1                       ; AL = 0x80
     
     xor rax, rax
     ret
