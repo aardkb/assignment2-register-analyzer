@@ -1,8 +1,8 @@
 Assignment 2: Register and Memory Operations Analyzer
-A. Project Overview
+# A. Project Overview
 This is a small x86-64 assembly program (src/register_analyzer.asm, written for NASM) that explores how the CPU uses registers, calculates memory addresses, updates processor flags, and performs bitwise operations. The program runs experiments with partial register writes (AL, AX, EAX), tests different addressing modes on an array of numbers, triggers flags like ZF, CF, SF, and OF, and runs AND, OR, XOR, and NOT instructions. It prints no output to the console, so all values and flags are checked in the SASM debugger.
 
-B. Register Organization
+# B. Register Organization
 General-purpose registers
 General-purpose registers are fast storage inside the CPU used for math, data movement, and holding memory addresses:
 
@@ -33,7 +33,7 @@ Special-purpose registers
   ES (Extra Segment): An extra data segment pointer, mainly used for string or memory-copy operations.
 In the debugger, one mov rax, 0x123456789ABCDEF0 instruction moved RIP from 0x401505 to 0x40150F, while RSP stayed 0x60FE68. RIP increased by 10 bytes (0x40150F - 0x401505 = 0x0A) because that mov instruction takes 10 bytes in memory, and after running it, the CPU moved RIP to the next instruction. RSP did not change because this mov only writes a constant into RAX and does not push or pop anything on the stack.
 
-C. Addressing Modes
+# C. Addressing Modes
   Register (mov rax, rbx): Source is RBX, destination is RAX, value is 250.
   Immediate (mov rcx, 100): Source is 100, destination is RCX, value is 100.
   Immediate (mov rdx, 0x1234): Source is 0x1234, destination is RDX, value is 0x1234.
@@ -51,7 +51,7 @@ Example calculation: For mov rax, [rbx + rcx*8 + 8] with rcx = 1, the CPU calcul
 
 Register and immediate | Addressing results | Declared variables
 
-D. Processor Flags
+# D. Processor Flags
   ZF (Zero Flag): Set to 1 if the result of an operation is zero; otherwise 0.
   CF (Carry Flag): Set to 1 if there is a carry out or borrow in unsigned arithmetic; otherwise 0.
   SF (Sign Flag): Copies the highest (sign) bit of the result, so it is 1 when the result looks negative in signed form.
@@ -65,7 +65,7 @@ Signed overflow vs. unsigned carry: CF is for unsigned numbers (the result went 
 
 Zero Flag | Carry and Sign Flags | Overflow Flag
 
-E. Bitwise Operations
+# E. Bitwise Operations
   AND: 0x3C (00111100) AND 0x0F (00001111) = 0x0C (00001100). It keeps a bit as 1 only if both operands have 1 in that position. With mask 0x0F, it clears the upper 4 bits and keeps the lower 4 bits.
   OR: 0x3C (00111100) OR 0x0F (00001111) = 0x3F (00111111). It sets a bit to 1 if at least one operand has 1. With 0x0F, it forces the lower 4 bits to 1 while leaving the upper 4 bits unchanged.
   XOR: 0x3C (00111100) XOR 0x0F (00001111) = 0x33 (00110011). It sets a bit to 1 if the two bits are different, and 0 if they are the same. With 0x0F, it leaves the upper 4 bits alone and flips the lower 4 bits.
@@ -74,7 +74,7 @@ Why NOT does not change flags: By design in the x86 architecture, NOT is purely 
 
 AND | OR | XOR | NOT | Bitwise results in memory
 
-F. Instructions to Compile and Run
+# F. Instructions to Compile and Run
 1. Install SASM (it includes NASM and GDB).
 2. In the SASM settings, open the build tab, choose NASM and the x64 mode.
 3. Open src/register_analyzer.asm.
