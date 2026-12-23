@@ -83,4 +83,6 @@ AND | OR | XOR | NOT | Bitwise results in memory
 G. Reflection
 In this assignment I got a much clearer picture of how the CPU actually works under the hood. I learned that writing to AL or AX only changes part of RAX, while writing to EAX clears the upper 32 bits automatically. I also saw how the CPU calculates memory addresses using the base + index * scale + displacement formula, and how it uses RFLAGS to track zero results, borrows, signs, and signed overflows after arithmetic.
 
+# G. Reflection
+In this assignment I got a much clearer picture of how the CPU actually works under the hood. I learned that writing to AL or AX only changes part of RAX, while writing to EAX clears the upper 32 bits automatically. I also saw how the CPU calculates memory addresses using the base + index * scale + displacement formula, and how it uses RFLAGS to track zero results, borrows, signs, and signed overflows after arithmetic.
 Bitwise operations (AND, OR, XOR, NOT) are very useful in low-level programming for masking, setting, and flipping individual bits—for example, when working with hardware registers, permissions, or flags. The hardest part at first was keeping track of the difference between unsigned carry (CF) and signed overflow (OF), and calculating the exact byte offsets when reading array elements from memory in the debugger.
