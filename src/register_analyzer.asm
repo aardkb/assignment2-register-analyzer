@@ -19,7 +19,7 @@ section .data
     disp_result_1   resq 1
     disp_result_2   resq 1
     disp_result_4   resq 1
-    
+        
     and_result resb 1
     or_result  resb 1
     xor_result resb 1
@@ -28,8 +28,7 @@ section .data
 section .text
 global main
 main:
-    mov rbp, rsp                    ; for SASM debugging
-
+    mov rbp, rsp
     ;Task 1
     mov rax, [value_a]
     mov rbx, [value_b]
