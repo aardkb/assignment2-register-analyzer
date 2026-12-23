@@ -6,6 +6,16 @@ section .data
     value_c   dq 500
     byte_data db 0x3A
     word_data dw 0x1234
+    
+    numbers dq 10, 20, 30, 40, 50
+    
+    section .bss
+    direct_result   resq 1
+    indirect_result resq 1
+    indexed_result  resq 1
+    disp_result_1   resq 1
+    disp_result_2   resq 1
+    disp_result_4   resq 1
 
 section .text
 global main
@@ -25,5 +35,34 @@ main:
     mov ax, 0x1122                  ; RAX = 0x123456789ABC1122
     mov eax, 0xAABBCCDD             ; RAX = 0x00000000AABBCCDD
 
+    ;2A: register and immediate addressing
+    mov rax, rbx                    ; register -> register
+    mov rcx, 100                    ; constant -> register
+    mov rdx, 0x1234
+
+    ;B Task 1
+    mov rax, [numbers]
+    mov [direct_result], rax
+
+    ;B Task 2
+    lea rbx, [numbers]              ; RBX = address of the array
+    mov rax, [rbx]
+    mov [indirect_result], rax
+
+    ;B Task 3
+    mov rcx, 2
+    mov rax, [rbx + rcx*8]          ; numbers[2]
+    mov [indexed_result], rax
+
+    ;B Task 4
+    mov rax, [rbx + 8]              ; numbers[1]
+    mov [disp_result_1], rax
+    mov rcx, 1
+    mov rax, [rbx + rcx*8 + 8]      ; numbers[2]
+    mov [disp_result_2], rax
+    mov rcx, 2
+    mov rax, [rbx + rcx*8 + 16]     ; numbers[4]
+    mov [disp_result_4], rax
+    
     xor rax, rax
     ret
